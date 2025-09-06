@@ -1,0 +1,431 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", Arial, sans-serif;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  outline: none;
+  border: none;
+}
+button {
+  transition: filter 0.3s ease;
+}
+
+button:hover {
+  filter: brightness(80%); /* darkens by 10% */
+}
+body {
+  background: #000;
+  color: #fff;
+}
+.header {
+  width: 100%;
+  height: 100vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("./images/netflix-ng-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 10px 15%;
+  position: relative;
+  overflow: hidden; /* make sure fades stay inside header */
+}
+
+/* gradient layers */
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1; /* sits below nav & content */
+}
+
+.header::before {
+  top: 0;
+  height: 150px;
+  background: linear-gradient(to bottom, #000, transparent);
+}
+
+.header::after {
+  bottom: 0;
+  height: 200px;
+  background: linear-gradient(to top, #000, transparent);
+}
+
+/* nav on top */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  position: relative;
+  z-index: 2; /* always above fades */
+}
+
+/* header content also on top */
+.header-content {
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  width: 150px;
+  cursor: pointer;
+}
+
+nav button {
+  background: #db0001;
+  color: #fff;
+  padding: 7px 20px;
+  font-size: 12px;
+  border-radius: 4px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+.language-btn {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 1px solid #fff;
+  padding: 7px 10px;
+}
+.language-btn img {
+  width: 10px;
+  margin-left: 10px;
+}
+
+.header-content {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  margin-top: 100px;
+}
+.header-content h1 {
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 70px;
+  max-width: 650px;
+}
+.header-content h3 {
+  font-weight: 600;
+  margin: 20px auto;
+}
+.header-content p {
+  margin-bottom: 10px;
+}
+.email-signup {
+  /* background: #fff; */
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+  overflow: hidden;
+  background: transparent;
+}
+.email-signup input {
+  flex: 1;
+  margin-left: 20px;
+  padding: 17px 30px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 0, 0, 0.301),
+    rgba(0, 0, 0, 0.301),
+    transparent
+  );
+  border: 1px solid #ffffff8a;
+  backdrop-filter: blur(3px);
+  color: white;
+  font-size: 0.9rem;
+  margin-right: 5px;
+  border-radius: 5px;
+}
+.email-signup button {
+  background: #db0001;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 15px 30px;
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 8px;
+  border-radius: 5px;
+}
+
+.email-signup button .ph {
+  font-weight: bold;
+}
+.email-signup input::placeholder {
+  color: white;
+  font-size: 0.9rem;
+}
+/* end of header */
+
+.features {
+  padding: 50px 12%;
+  font-size: 22px;
+}
+.row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 50px 0;
+}
+.text-col,
+.img-col {
+  flex-basis: 50%;
+  margin-bottom: 20px;
+}
+.img-col img {
+  display: block;
+  width: 90%;
+  margin: auto;
+}
+.features h2 {
+  font-size: 50px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+hr {
+  border: 1px solid white;
+}
+/* end of features */
+
+.faq {
+  padding: 10px 12%;
+  text-align: center;
+  font-size: 18px;
+}
+.faq h2 {
+  font-weight: 500;
+  font-size: 40px;
+}
+
+.accordion {
+  margin: 60px auto;
+  width: 100%;
+  max-width: 750px;
+}
+.accordion li {
+  width: 100%;
+  padding: 5px;
+}
+.accordion li label {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  background: #303030;
+  margin-bottom: 2px;
+  cursor: pointer;
+  position: relative;
+}
+label::after {
+  content: "+";
+  font-size: 34px;
+  position: absolute;
+  right: 20px;
+  transition: transform 0.3s;
+}
+input[type="radio"] {
+  display: none;
+}
+.accordion .content {
+  background: #303030;
+  text-align: left;
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s, padding 0.5s;
+}
+.accordion input[type="radio"]:checked + label + .content {
+  max-height: 600px;
+  padding: 30px 20px;
+}
+
+.accordion input[type="radio"]:checked + label::after {
+  transform: rotate(45deg);
+}
+.faq .email-signup {
+  max-width: 600px;
+  margin: 20px auto 60px;
+}
+.faq small {
+  font-size: 13px;
+}
+
+/* end of faq */
+.footer {
+  padding: 50px 15% 10px;
+  border-top: 6px solid #333;
+  margin-bottom: 3rem;
+}
+.footer small a {
+  font-size: 15px;
+  font-weight: 400;
+  margin-bottom: 30px;
+  color: #777;
+  text-decoration: underline;
+}
+.footer .col {
+  flex-basis: 25%;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+.footer .col a {
+  display: block;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.footer .row {
+  align-items: flex-start;
+  padding: 10px 0;
+  margin-top: 2rem;
+}
+.footer .language-btn {
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 3px;
+}
+.copyright-txt {
+  font-size: 14px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: hsl(0, 0%, 70%);
+}
+.footer small:last-of-type,
+.footer small:last-of-type a {
+  font-size: 12px;
+}
+.footer small:last-of-type a {
+  color: hsl(240, 100%, 70%);
+}
+/* end of footer */
+
+/* media queries for small screen */
+@media only screen and (max-width: 600px) {
+  /* header */
+  .logo {
+    width: 100px;
+  }
+  .header {
+    padding: 20px 7%;
+    height: 70vh;
+  }
+  nav button {
+    padding: 5px 10px;
+  }
+  nav .language-btn {
+    padding: 4px 8px;
+  }
+
+  .header-content {
+    position: unset;
+    transform: none;
+  }
+  .header-content h1 {
+    font-size: 30px;
+    line-height: 45px;
+  }
+  .email-signup {
+    flex-direction: column;
+  }
+  .email-signup input {
+    width: 90%;
+    margin-bottom: 10px;
+  }
+  .email-signup button {
+    font-size: 17px;
+  }
+
+  /* features */
+  .features {
+    padding: 10px 7%;
+  }
+  .text-col,
+  .img-col {
+    flex-basis: 100%;
+  }
+  .features h2 {
+    font-size: 30px;
+  }
+  .features p {
+    font-size: 15px;
+  }
+  .row:nth-of-type(2),
+  .row:nth-of-type(4) {
+    flex-direction: column-reverse;
+  }
+  .featues .row {
+    padding: 10px 0;
+  }
+  .features hr {
+    display: none;
+  }
+
+  /* faq */
+  .faq {
+    padding: 10px 7%;
+  }
+  .faq h2 {
+    font-size: 1.5rem;
+    text-align: start;
+  }
+  .accordion {
+    margin: 10px auto 3rem;
+  }
+  .accordion li {
+    padding-left: 0;
+    padding-bottom: 0;
+  }
+  .accordion .content {
+    font-size: 16px;
+  }
+  .accordion li label {
+    padding: 25px;
+    font-size: 16px;
+  }
+
+  .faq small {
+    text-align: left;
+    display: block; /* makes sure it respects alignment */
+    width: 100%;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .faq .email-signup {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .faq .email-signup input {
+    margin: 0 0 10px;
+  }
+  .faq .email-signup button {
+    padding: 15px 20px;
+  }
+
+  /* footer */
+  .footer .col {
+    flex-basis: calc(50% - 5px);
+    margin-bottom: 5px;
+  }
+  .footer .col:nth-of-type(odd) {
+    margin-right: 10px;
+  }
+  .footer .col a {
+    font-size: 16px;
+  }
+  .footer .row {
+    margin-bottom: 2rem;
+  }
+}
